@@ -54,6 +54,17 @@ namespace Apfelmus.Avalonia.Views
             }
         }
 
+        private void Grip_PointerPressed(object? sender, PointerPressedEventArgs e)
+        {
+            if (sender is Control c && c.Tag is string tag
+                && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed
+                && System.Enum.TryParse<WindowEdge>(tag, out var edge))
+            {
+                BeginResizeDrag(edge, e);
+                e.Handled = true;
+            }
+        }
+
         private void TitleBar_DoubleTapped(object? sender, TappedEventArgs e) => ToggleMaximize();
 
         private void Minimize_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;

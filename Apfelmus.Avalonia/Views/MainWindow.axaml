@@ -12,6 +12,7 @@
         ExtendClientAreaChromeHints="NoChrome"
         ExtendClientAreaTitleBarHeightHint="-1">
 
+    <Grid>
     <DockPanel>
         <!-- ===== Eigene Titelleiste (rahmenloses Fenster, folgt dem App-Theme) ===== -->
         <Grid DockPanel.Dock="Top" Height="34" Background="{DynamicResource SurfaceBrush}"
@@ -516,4 +517,17 @@
             </TabItem>
         </TabControl>
     </DockPanel>
+
+    <!-- Resize-Griffe (NoChrome entfernt unter Windows den System-Rahmen) -->
+    <Panel x:Name="ResizeGrips" IsVisible="{Binding $parent[Window].WindowState, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter={x:Static WindowState.Maximized}}">
+        <Border Height="5" VerticalAlignment="Top" Margin="8,0" Background="Transparent" Cursor="SizeNorthSouth" Tag="North" PointerPressed="Grip_PointerPressed" />
+        <Border Height="5" VerticalAlignment="Bottom" Margin="8,0" Background="Transparent" Cursor="SizeNorthSouth" Tag="South" PointerPressed="Grip_PointerPressed" />
+        <Border Width="5" HorizontalAlignment="Left" Margin="0,8" Background="Transparent" Cursor="SizeWestEast" Tag="West" PointerPressed="Grip_PointerPressed" />
+        <Border Width="5" HorizontalAlignment="Right" Margin="0,8" Background="Transparent" Cursor="SizeWestEast" Tag="East" PointerPressed="Grip_PointerPressed" />
+        <Border Width="8" Height="8" HorizontalAlignment="Left" VerticalAlignment="Top" Background="Transparent" Cursor="TopLeftCorner" Tag="NorthWest" PointerPressed="Grip_PointerPressed" />
+        <Border Width="8" Height="8" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" Cursor="TopRightCorner" Tag="NorthEast" PointerPressed="Grip_PointerPressed" />
+        <Border Width="8" Height="8" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="Transparent" Cursor="BottomLeftCorner" Tag="SouthWest" PointerPressed="Grip_PointerPressed" />
+        <Border Width="8" Height="8" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" Cursor="BottomRightCorner" Tag="SouthEast" PointerPressed="Grip_PointerPressed" />
+    </Panel>
+    </Grid>
 </Window>
